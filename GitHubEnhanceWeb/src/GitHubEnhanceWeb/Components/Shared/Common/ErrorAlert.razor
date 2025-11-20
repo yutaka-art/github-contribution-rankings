@@ -1,0 +1,11 @@
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger d-flex align-items-center" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2 text-danger"></i>
+        <div>
+            <strong>Error:</strong> @ErrorMessage
+            <br />
+            <small>Please try refreshing the page or contact support if the issue persists.</small>
+        </div>
+    </div>
+}

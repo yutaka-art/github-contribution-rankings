@@ -1,0 +1,182 @@
+﻿/* UserInfo Page Specific Styles - Enhanced for reliability */
+
+/* Global reset for the entire page */
+body .userinfo-container,
+body .userinfo-container * {
+    color: #212529 !important;
+}
+
+/* Container base styling */
+.userinfo-container {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+    min-height: 100vh;
+}
+
+/* Force visibility on all text elements */
+.userinfo-container h1,
+.userinfo-container h2,
+.userinfo-container h3,
+.userinfo-container h4,
+.userinfo-container h5,
+.userinfo-container h6,
+.userinfo-container p,
+.userinfo-container div:not(.stats-card-gradient-1):not(.stats-card-gradient-2):not(.stats-card-gradient-3):not(.stats-card-gradient-4),
+.userinfo-container span:not(.badge):not(.btn),
+.userinfo-container td,
+.userinfo-container th,
+.userinfo-container label {
+    color: #212529 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Preserve white text for specific elements */
+.userinfo-container .text-white,
+.userinfo-container .text-white *,
+.userinfo-container .stats-card-gradient-1,
+.userinfo-container .stats-card-gradient-1 *,
+.userinfo-container .stats-card-gradient-2,
+.userinfo-container .stats-card-gradient-2 *,
+.userinfo-container .stats-card-gradient-3,
+.userinfo-container .stats-card-gradient-3 *,
+.userinfo-container .stats-card-gradient-4,
+.userinfo-container .stats-card-gradient-4 *,
+.userinfo-container .badge,
+.userinfo-container .btn {
+    color: #ffffff !important;
+}
+
+/* Bootstrap utility classes */
+.userinfo-container .text-muted {
+    color: #6c757d !important;
+}
+
+.userinfo-container .text-primary {
+    color: #0d6efd !important;
+}
+
+.userinfo-container .text-warning {
+    color: #ffc107 !important;
+}
+
+/* Enhanced loading state */
+.userinfo-container .loading-enhanced {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    background-color: #ffffff !important;
+}
+
+.userinfo-container .loading-enhanced .spinner-border {
+    width: 4rem !important;
+    height: 4rem !important;
+    border-width: 0.5rem !important;
+}
+
+.userinfo-container .loading-enhanced h5,
+.userinfo-container .loading-enhanced p {
+    color: #212529 !important;
+}
+
+/* Stats cards with enhanced gradients */
+.userinfo-container .stats-card-gradient-1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.userinfo-container .stats-card-gradient-2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+}
+
+.userinfo-container .stats-card-gradient-3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+}
+
+.userinfo-container .stats-card-gradient-4 {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%) !important;
+}
+
+/* Enhanced table styling */
+.userinfo-container .table {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+}
+
+.userinfo-container .table thead th {
+    background-color: #f8f9fa !important;
+    color: #212529 !important;
+    border-bottom: 2px solid #dee2e6 !important;
+}
+
+.userinfo-container .table tbody td {
+    color: #212529 !important;
+    background-color: #ffffff !important;
+}
+
+.userinfo-container .table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05) !important;
+}
+
+.userinfo-container .table-hover tbody tr:hover td {
+    color: #212529 !important;
+}
+
+/* Avatar circle enhancement */
+.userinfo-container .avatar-circle {
+    background-color: #0d6efd !important;
+    color: #ffffff !important;
+    transition: transform 0.2s ease;
+}
+
+.userinfo-container .avatar-circle:hover {
+    transform: scale(1.1);
+}
+
+/* Chart container styling */
+.userinfo-container .chart-container {
+    position: relative;
+    height: 400px;
+    margin: 20px 0;
+    background-color: #ffffff !important;
+}
+
+/* Enhanced button styling */
+.userinfo-container .btn-group .btn {
+    transition: all 0.2s ease;
+}
+
+.userinfo-container .btn-primary {
+    background-color: #0d6efd !important;
+    border-color: #0d6efd !important;
+    color: #ffffff !important;
+}
+
+.userinfo-container .btn-outline-primary {
+    color: #0d6efd !important;
+    border-color: #0d6efd !important;
+    background-color: #ffffff !important;
+}
+
+.userinfo-container .btn-outline-primary:hover {
+    background-color: #0d6efd !important;
+    color: #ffffff !important;
+}
+
+/* Force card styling */
+.userinfo-container .card {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+    border: 1px solid #dee2e6 !important;
+}
+
+.userinfo-container .card-header {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+    border-bottom: 1px solid #dee2e6 !important;
+}
+
+.userinfo-container .card-body {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+}

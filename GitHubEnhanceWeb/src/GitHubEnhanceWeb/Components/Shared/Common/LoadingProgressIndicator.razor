@@ -1,0 +1,159 @@
+@using GitHubEnhanceWeb.Models
+@inherits ComponentBase
+
+<div class="loading-progress-container">
+    <div class="loading-progress-content">
+        <div class="d-flex align-items-center justify-content-center mb-4">
+            <div class="spinner-container me-3">
+                <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div>
+                <h4 class="mb-1">Loading GitHub Data...</h4>
+                <p class="text-muted mb-0">Please wait while we fetch the information</p>
+            </div>
+        </div>
+
+        @if (Progress != null)
+        {
+            <!-- Overall progress -->
+            <div class="progress-section mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-medium">Overall Progress</span>
+                    <span class="badge bg-primary fs-6">@GetOverallProgressPercentage()%</span>
+                </div>
+                <div class="progress mb-2" style="height: 20px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" 
+                         role="progressbar" 
+                         style="width: @GetOverallProgressWidth()"
+                         aria-valuenow="@Progress.OverallProgressPercentage" 
+                         aria-valuemin="0" 
+                         aria-valuemax="100">
+                    </div>
+                </div>
+                <small class="text-muted">@GetStepText()</small>
+            </div>
+
+            <!-- Current step -->
+            <div class="progress-section mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-medium">@GetCurrentStepDescription()</span>
+                    @if (HasDetailedProgress())
+                    {
+                        <span class="badge bg-secondary fs-6">@GetCurrentStepProgressBadge()</span>
+                    }
+                </div>
+                @if (HasDetailedProgress())
+                {
+                    <div class="progress mb-2" style="height: 16px;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" 
+                             role="progressbar" 
+                             style="width: @GetCurrentStepProgressWidth()"
+                             aria-valuenow="@Progress.CurrentStepProgressPercentage" 
+                             aria-valuemin="0" 
+                             aria-valuemax="100">
+                        </div>
+                    </div>
+                    <small class="text-muted">@GetProgressText()</small>
+                }
+                else
+                {
+                    <div class="progress mb-2" style="height: 16px;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated bg-info" 
+                             role="progressbar" 
+                             style="width: 100%">
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Error message -->
+            @if (HasError())
+            {
+                <div class="alert alert-danger" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    @GetErrorMessage()
+                </div>
+            }
+
+            <!-- Details -->
+            <div class="progress-details">
+                <small class="text-muted">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Processing may take some time. For organizations with many members, please wait a few minutes.
+                </small>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .loading-progress-container {
+        min-height: 60vh;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .loading-progress-content {
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .spinner-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    .spinner-container::after {
+        content: '';
+        position: absolute;
+        top: -10px; left: -10px; right: -10px; bottom: -10px;
+        border: 2px solid rgba(13, 110, 253, 0.1);
+        border-radius: 50%;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @@keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.1); opacity: 0.7; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    .progress-section {
+        text-align: left;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 10px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .progress {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .progress-bar {
+        border-radius: 10px;
+    }
+
+    .progress-details {
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 8px;
+        padding: 1rem;
+        margin-top: 1rem;
+    }
+
+    .badge {
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+    }
+</style>

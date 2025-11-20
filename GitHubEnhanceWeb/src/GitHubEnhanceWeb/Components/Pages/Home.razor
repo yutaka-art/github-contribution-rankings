@@ -1,0 +1,153 @@
+﻿@page "/"
+
+<PageTitle>GitHub Enterprise Cloud Portal</PageTitle>
+
+<div class="hero-section">
+    <div class="hero-content">
+        <div class="octocat-container">
+            <svg height="120" aria-hidden="true" viewBox="0 0 16 16" version="1.1" width="120" class="octocat-icon">
+                <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+            </svg>
+        </div>
+        
+        <h1 class="hero-title">GitHub Enterprise Cloud</h1>
+        <h2 class="hero-subtitle">Customization Portal</h2>
+        
+        <p class="hero-description">
+            Welcome to your comprehensive GitHub Enterprise Cloud management hub. 
+            Streamline your organization's development workflow with powerful customization tools.
+        </p>
+        
+        <div class="feature-cards">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Analytics</h3>
+                <p>Get insights into your team's development metrics and performance</p>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <a href="/rankings" class="btn btn-primary btn-lg">Get Started</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hero-section {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 50%, #24243e 100%);
+        color: white;
+        margin: -1.1rem -1rem 2rem -1rem;
+        padding: 2rem 1rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-content {
+        text-align: center;
+        max-width: 800px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .octocat-container {
+        margin-bottom: 2rem;
+    }
+    
+    .octocat-icon {
+        color: #6cc644;
+        filter: drop-shadow(0 0 20px rgba(108, 198, 68, 0.3));
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(45deg, #6cc644, #4078c0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.8rem;
+        color: #a0a0a0;
+        margin-bottom: 1.5rem;
+        font-weight: 300;
+    }
+    
+    .hero-description {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        color: #e0e0e0;
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .feature-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .feature-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(108, 198, 68, 0.3);
+    }
+    
+    .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .feature-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: #6cc644;
+    }
+    
+    .feature-card p {
+        color: #c0c0c0;
+        line-height: 1.5;
+    }
+    
+    .cta-section {
+        margin-top: 2rem;
+    }
+    
+    .btn-lg {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        border-radius: 50px;
+        background: linear-gradient(45deg, #6cc644, #4078c0);
+        border: none;
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(108, 198, 68, 0.3);
+    }
+    
+    .btn-lg:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(108, 198, 68, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+</style>

@@ -1,0 +1,200 @@
+/* 統計カードの強制グラデーション適用 - 最高優先度（Blazor対応） */
+
+/* Bootstrap の card クラスを完全にオーバーライド */
+.userinfo-container .stats-card-gradient-1,
+.userinfo-container .stats-card-gradient-1.card,
+.userinfo-container .card.stats-card-gradient-1,
+.userinfo-container .main-content-area .stats-card-gradient-1,
+.userinfo-container .main-content-area .stats-card-gradient-1.card,
+.userinfo-container .main-content-area .card.stats-card-gradient-1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    background-color: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+}
+
+.userinfo-container .stats-card-gradient-2,
+.userinfo-container .stats-card-gradient-2.card,
+.userinfo-container .card.stats-card-gradient-2,
+.userinfo-container .main-content-area .stats-card-gradient-2,
+.userinfo-container .main-content-area .stats-card-gradient-2.card,
+.userinfo-container .main-content-area .card.stats-card-gradient-2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+    background-color: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+}
+
+.userinfo-container .stats-card-gradient-3,
+.userinfo-container .stats-card-gradient-3.card,
+.userinfo-container .card.stats-card-gradient-3,
+.userinfo-container .main-content-area .stats-card-gradient-3,
+.userinfo-container .main-content-area .stats-card-gradient-3.card,
+.userinfo-container .main-content-area .card.stats-card-gradient-3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+    background-color: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+}
+
+.userinfo-container .stats-card-gradient-4,
+.userinfo-container .stats-card-gradient-4.card,
+.userinfo-container .card.stats-card-gradient-4,
+.userinfo-container .main-content-area .stats-card-gradient-4,
+.userinfo-container .main-content-area .stats-card-gradient-4.card,
+.userinfo-container .main-content-area .card.stats-card-gradient-4 {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%) !important;
+    background-color: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+}
+
+/* カード内のすべてのテキスト要素を白に - さらに詳細に */
+.userinfo-container .stats-card-gradient-1 *,
+.userinfo-container .stats-card-gradient-1 h1,
+.userinfo-container .stats-card-gradient-1 h2,
+.userinfo-container .stats-card-gradient-1 h3,
+.userinfo-container .stats-card-gradient-1 h4,
+.userinfo-container .stats-card-gradient-1 h5,
+.userinfo-container .stats-card-gradient-1 h6,
+.userinfo-container .stats-card-gradient-1 p,
+.userinfo-container .stats-card-gradient-1 span,
+.userinfo-container .stats-card-gradient-1 div,
+.userinfo-container .stats-card-gradient-1 i,
+.userinfo-container .stats-card-gradient-1 .card-title,
+.userinfo-container .stats-card-gradient-1 .card-body,
+.userinfo-container .stats-card-gradient-2 *,
+.userinfo-container .stats-card-gradient-2 h1,
+.userinfo-container .stats-card-gradient-2 h2,
+.userinfo-container .stats-card-gradient-2 h3,
+.userinfo-container .stats-card-gradient-2 h4,
+.userinfo-container .stats-card-gradient-2 h5,
+.userinfo-container .stats-card-gradient-2 h6,
+.userinfo-container .stats-card-gradient-2 p,
+.userinfo-container .stats-card-gradient-2 span,
+.userinfo-container .stats-card-gradient-2 div,
+.userinfo-container .stats-card-gradient-2 i,
+.userinfo-container .stats-card-gradient-2 .card-title,
+.userinfo-container .stats-card-gradient-2 .card-body,
+.userinfo-container .stats-card-gradient-3 *,
+.userinfo-container .stats-card-gradient-3 h1,
+.userinfo-container .stats-card-gradient-3 h2,
+.userinfo-container .stats-card-gradient-3 h3,
+.userinfo-container .stats-card-gradient-3 h4,
+.userinfo-container .stats-card-gradient-3 h5,
+.userinfo-container .stats-card-gradient-3 h6,
+.userinfo-container .stats-card-gradient-3 p,
+.userinfo-container .stats-card-gradient-3 span,
+.userinfo-container .stats-card-gradient-3 div,
+.userinfo-container .stats-card-gradient-3 i,
+.userinfo-container .stats-card-gradient-3 .card-title,
+.userinfo-container .stats-card-gradient-3 .card-body,
+.userinfo-container .stats-card-gradient-4 *,
+.userinfo-container .stats-card-gradient-4 h1,
+.userinfo-container .stats-card-gradient-4 h2,
+.userinfo-container .stats-card-gradient-4 h3,
+.userinfo-container .stats-card-gradient-4 h4,
+.userinfo-container .stats-card-gradient-4 h5,
+.userinfo-container .stats-card-gradient-4 h6,
+.userinfo-container .stats-card-gradient-4 p,
+.userinfo-container .stats-card-gradient-4 span,
+.userinfo-container .stats-card-gradient-4 div,
+.userinfo-container .stats-card-gradient-4 i,
+.userinfo-container .stats-card-gradient-4 .card-title,
+.userinfo-container .stats-card-gradient-4 .card-body {
+    color: #ffffff !important;
+}
+
+/* カード本体の背景を透明に強制 */
+.userinfo-container .stats-card-gradient-1 .card-body,
+.userinfo-container .stats-card-gradient-2 .card-body,
+.userinfo-container .stats-card-gradient-3 .card-body,
+.userinfo-container .stats-card-gradient-4 .card-body {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* ホバーエフェクト */
+.userinfo-container .stats-card-gradient-1:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3) !important;
+    transition: all 0.3s ease;
+}
+
+.userinfo-container .stats-card-gradient-2:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(240, 147, 251, 0.3) !important;
+    transition: all 0.3s ease;
+}
+
+.userinfo-container .stats-card-gradient-3:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(79, 172, 254, 0.3) !important;
+    transition: all 0.3s ease;
+}
+
+.userinfo-container .stats-card-gradient-4:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(67, 233, 123, 0.3) !important;
+    transition: all 0.3s ease;
+}
+
+/* アニメーション */
+.userinfo-container .stats-card-gradient-1,
+.userinfo-container .stats-card-gradient-2,
+.userinfo-container .stats-card-gradient-3,
+.userinfo-container .stats-card-gradient-4 {
+    transition: all 0.3s ease;
+    transform: translateY(0);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 疑似要素を使った背景の強制表示 */
+.userinfo-container .stats-card-gradient-1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    z-index: -1;
+    border-radius: inherit;
+}
+
+.userinfo-container .stats-card-gradient-2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    z-index: -1;
+    border-radius: inherit;
+}
+
+.userinfo-container .stats-card-gradient-3::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    z-index: -1;
+    border-radius: inherit;
+}
+
+.userinfo-container .stats-card-gradient-4::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    z-index: -1;
+    border-radius: inherit;
+}

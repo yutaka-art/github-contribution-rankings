@@ -1,0 +1,54 @@
+/* ナビゲーションバーとレイアウト調整 */
+
+/* 小さい画面でのハンバーガーメニュー表示 */
+@media (max-width: 991.98px) {
+    .navbar-toggler {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    .navbar-nav {
+        display: none !important;
+    }
+    
+    .navbar-collapse.show .navbar-nav {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+}
+
+/* 大きい画面での通常表示 */
+@media (min-width: 992px) {
+    .navbar-toggler {
+        display: none !important;
+    }
+    
+    .navbar-nav {
+        display: flex !important;
+        flex-direction: row !important;
+    }
+}
+
+/* スクロールバー調整 */
+* {
+    box-sizing: border-box;
+}
+
+/* Webkitベースのブラウザのスクロールバー調整 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}

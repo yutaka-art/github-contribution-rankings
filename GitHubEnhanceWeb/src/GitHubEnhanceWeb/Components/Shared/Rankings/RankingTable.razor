@@ -1,0 +1,88 @@
+@using GitHubEnhanceWeb.Models
+@using GitHubEnhanceWeb.Components.Shared.Rankings
+
+<div class="table-responsive">
+    <table class="table table-hover mb-0">
+        <thead class="table-light">
+            <tr>
+                <th class="border-0 px-4 py-3">Rank</th>
+                <th class="border-0 py-3">Member</th>
+                <th class="border-0 py-3 text-center">Commits</th>
+                <th class="border-0 py-3 text-center">Pull Requests</th>
+                <th class="border-0 py-3 text-center">Reviews</th>
+                <th class="border-0 py-3 text-center">Score</th>
+                <th class="border-0 py-3 text-center">Progress</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ranking in Rankings)
+            {
+                <tr class="@GetRowClass(ranking.Rank)">
+                    <td class="px-4 py-3">
+                        <div class="d-flex align-items-center">
+                            <span class="@GetRankBadgeClass(ranking.Rank) me-2">
+                                #@ranking.Rank
+                            </span>
+                            @if (ranking.Rank <= 3)
+                            {
+                                <i class="@GetRankIconClass(ranking.Rank) text-warning fs-4"></i>
+                            }
+                        </div>
+                    </td>
+                    <td class="py-3">
+                        <div class="d-flex align-items-center">
+                            @if (!string.IsNullOrEmpty(ranking.Member.AvatarUrl))
+                            {
+                                <img src="@ranking.Member.AvatarUrl" 
+                                     alt="@ranking.Member.Login" 
+                                     class="rounded-circle me-3"
+                                     style="width: 40px; height: 40px; object-fit: cover;"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                            }
+                            else
+                            {
+                                <div class="avatar-circle bg-primary text-white me-3 d-flex align-items-center justify-content-center"
+                                     style="width: 40px; height: 40px; border-radius: 50%; font-weight: bold;">
+                                    @GetAvatarInitials(ranking.Member.Login)
+                                </div>
+                            }
+                            <div>
+                                <div class="fw-semibold">@GetMemberDisplayName(ranking.Member)</div>
+                                <small class="text-muted">@ranking.Member.Login</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-center py-3">
+                        <span class="badge bg-info rounded-pill">
+                            @FormatNumber(ranking.Member.Contributions.TotalCommitContributions)
+                        </span>
+                    </td>
+                    <td class="text-center py-3">
+                        <span class="badge bg-success rounded-pill">
+                            @FormatNumber(ranking.Member.Contributions.TotalPullRequestContributions)
+                        </span>
+                    </td>
+                    <td class="text-center py-3">
+                        <span class="badge bg-warning rounded-pill">
+                            @FormatNumber(ranking.Member.Contributions.TotalPullRequestReviewContributions)
+                        </span>
+                    </td>
+                    <td class="text-center py-3">
+                        <span class="fw-bold fs-5 text-primary">@FormatNumber(ranking.Score)</span>
+                    </td>
+                    <td class="text-center py-3">
+                        @{
+                            var (percentage, maxScore) = GetProgressData(ranking);
+                        }
+                        <div class="progress" style="height: 10px; width: 80px;">
+                            <div class="progress-bar"
+                                 style="width: @percentage%;"
+                                 role="progressbar"></div>
+                        </div>
+                        <small class="text-muted">@FormatPercentage(percentage)%</small>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

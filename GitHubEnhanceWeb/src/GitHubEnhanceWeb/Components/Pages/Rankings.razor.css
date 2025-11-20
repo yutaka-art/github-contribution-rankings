@@ -1,0 +1,230 @@
+/* GitHub Contribution Rankings Page Styles */
+
+/* Base styling - force white background and dark text for the entire component */
+.container-fluid {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+}
+
+/* Universal text color override for all elements except specific exceptions */
+.container-fluid,
+.container-fluid *:not(.badge):not(.btn):not(.progress-bar) {
+    color: #212529 !important;
+}
+
+/* Specific overrides for Bootstrap text utility classes */
+.container-fluid .text-white,
+.container-fluid .text-white * {
+    color: #ffffff !important;
+}
+
+.container-fluid .text-muted {
+    color: #6c757d !important;
+}
+
+.container-fluid .text-primary {
+    color: #0d6efd !important;
+}
+
+.container-fluid .text-danger {
+    color: #dc3545 !important;
+}
+
+.container-fluid .text-warning {
+    color: #ffc107 !important;
+}
+
+/* Statistics Card Gradients with proper text colors */
+.stats-card-gradient-1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease infinite;
+}
+
+.stats-card-gradient-2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease infinite;
+}
+
+.stats-card-gradient-3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease infinite;
+}
+
+.stats-card-gradient-4 {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease infinite;
+}
+
+/* Force white text for gradient cards and their children */
+.stats-card-gradient-1,
+.stats-card-gradient-1 *,
+.stats-card-gradient-2,
+.stats-card-gradient-2 *,
+.stats-card-gradient-3,
+.stats-card-gradient-3 *,
+.stats-card-gradient-4,
+.stats-card-gradient-4 * {
+    color: #ffffff !important;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Card styling */
+.container-fluid .card {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.container-fluid .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+}
+
+.container-fluid .card-header {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+    border-bottom: 1px solid #dee2e6 !important;
+}
+
+.container-fluid .card-body {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+}
+
+/* Table styling */
+.container-fluid .table {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+}
+
+.container-fluid .table thead th {
+    background-color: #f8f9fa !important;
+    color: #212529 !important;
+    border-bottom: 2px solid #dee2e6 !important;
+}
+
+.container-fluid .table tbody td {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+    border-top: 1px solid #dee2e6 !important;
+}
+
+.container-fluid .table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05) !important;
+    transform: translateX(5px);
+    transition: all 0.2s ease;
+}
+
+.container-fluid .table-hover tbody tr:hover td {
+    color: #212529 !important;
+}
+
+/* Top 3 Row Highlighting */
+.container-fluid .table-warning {
+    background-color: rgba(255, 193, 7, 0.1) !important;
+}
+
+.container-fluid .table-warning td {
+    color: #212529 !important;
+}
+
+/* Form controls */
+.container-fluid .form-select,
+.container-fluid .form-control {
+    color: #212529 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #ced4da !important;
+}
+
+/* Avatar Circles */
+.container-fluid .avatar-circle {
+    background-color: #0d6efd !important;
+    color: #ffffff !important;
+    transition: transform 0.2s ease;
+}
+
+.container-fluid .avatar-circle:hover {
+    transform: scale(1.1);
+}
+
+/* Progress Bar Styling */
+.container-fluid .ranking-progress-bar {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.6s ease;
+}
+
+.container-fluid .progress {
+    background-color: #e9ecef !important;
+}
+
+/* Badge hover effects */
+.container-fluid .badge {
+    transition: all 0.2s ease;
+}
+
+.container-fluid .badge:hover {
+    transform: scale(1.05);
+}
+
+/* Enhanced Trophy Animation */
+.container-fluid .bi-trophy-fill {
+    animation: trophy-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes trophy-glow {
+    from { text-shadow: 0 0 5px rgba(255, 193, 7, 0.5); }
+    to { text-shadow: 0 0 15px rgba(255, 193, 7, 0.8); }
+}
+
+/* Loading Animation Enhancement */
+.container-fluid .spinner-border {
+    animation: spinner-border .75s linear infinite, pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* Alert styling */
+.container-fluid .alert {
+    color: #212529 !important;
+}
+
+.container-fluid .alert-danger {
+    color: #721c24 !important;
+    background-color: #f8d7da !important;
+    border-color: #f5c6cb !important;
+}
+
+/* Additional specificity for deeply nested elements */
+.container-fluid .d-flex,
+.container-fluid .fw-bold,
+.container-fluid .fw-semibold,
+.container-fluid small {
+    color: inherit !important;
+}
+
+/* Ensure all text in table cells is visible */
+.container-fluid .table td *,
+.container-fluid .table th * {
+    color: #212529 !important;
+}
+
+/* Override any potential inherited white text */
+.container-fluid .row,
+.container-fluid .col-12,
+.container-fluid .col-md-3,
+.container-fluid .col-md-4,
+.container-fluid .col-md-8 {
+    color: #212529 !important;
+}
