@@ -40,6 +40,52 @@ GitHub Organizationメンバーの貢献度を可視化し、ランキング表�
 
 ## 🏗️ アーキテクチャ
 
+```mermaid
+graph TB
+    %% クライアント
+    subgraph "Client"
+        BROWSER[Web Browser<br/>/rankings ページ<br/>Razor Components UI]
+    end
+
+    %% アプリケーション（コンテナ前提）
+    subgraph "App Container (.NET 8 / ASP.NET Core)"
+        APP[ASP.NET Core<br/>Razor Components App]
+        SERVICE[GitHubOrganizationService<br/>・Orgメンバー取得<br/>・Contributions集計<br/>・ランキング作成]
+        CACHE[(In-memory Cache<br/>OrganizationData)]
+        AI[Application Insights<br/>ログ / テレメトリ]
+    end
+
+    %% ホスティング環境（例）
+    subgraph "Hosting (Azure / other cloud)"
+        PaaS[Azure App Service /<br/>Azure Container Apps / AKS<br/>※コンテナ実行基盤]
+    end
+
+    %% GitHub 側
+    subgraph "GitHub"
+        GQL[GitHub GraphQL API v4<br/>・Organization<br/>・ContributionsCollection]
+    end
+
+    %% 矢印
+    BROWSER -->|HTTPS| APP
+    APP --> SERVICE
+    SERVICE --> CACHE
+    SERVICE -->|GraphQL over HTTPS| GQL
+    APP -->|Telemetry| AI
+    APP -.runs on.-> PaaS
+
+    %% 見た目用クラス
+    classDef client fill:#e1f5fe,stroke:#90caf9;
+    classDef app fill:#e8f5e9,stroke:#a5d6a7;
+    classDef hosting fill:#fffde7,stroke:#fff59d;
+    classDef github fill:#f3e5f5,stroke:#ce93d8;
+    classDef infra fill:#fafafa,stroke:#e0e0e0;
+
+    class BROWSER client
+    class APP,SERVICE,CACHE,AI app
+    class PaaS hosting
+    class GQL github
+```
+
 ```
 GitHubEnhanceWeb/
 ├── src/GitHubEnhanceWeb/
@@ -176,7 +222,8 @@ az deployment group create \
     gitHubUserName="your-username" \
     gitHubContainerRegistryPassword="your-token" \
     gitHubGetDataPat="your-api-token" \
-    gitHubOrganizationName="your-organization"
+    gitHubOrganizationName="your-organization" \
+    mockMode="mock-mode 0 or 1"
 ```
 
 ### 2. GitHub Actions による自動デプロイ
@@ -255,6 +302,52 @@ A modern web application that visualizes and ranks GitHub Organization members' 
 - **Caching Feature** - Application-level data caching
 
 ## 🏗️ Architecture
+
+```mermaid
+graph TB
+    %% Client
+    subgraph "Client"
+        BROWSER[Web Browser<br/>/rankings page<br/>Razor Components UI]
+    end
+
+    %% Application (Container-based)
+    subgraph "App Container (.NET 8 / ASP.NET Core)"
+        APP[ASP.NET Core<br/>Razor Components App]
+        SERVICE[GitHubOrganizationService<br/>・Org member retrieval<br/>・Contributions aggregation<br/>・Rankings creation]
+        CACHE[(In-memory Cache<br/>OrganizationData)]
+        AI[Application Insights<br/>Logs / Telemetry]
+    end
+
+    %% Hosting Environment (Example)
+    subgraph "Hosting (Azure / other cloud)"
+        PaaS[Azure App Service /<br/>Azure Container Apps / AKS<br/>※Container execution platform]
+    end
+
+    %% GitHub Side
+    subgraph "GitHub"
+        GQL[GitHub GraphQL API v4<br/>・Organization<br/>・ContributionsCollection]
+    end
+
+    %% Arrows
+    BROWSER -->|HTTPS| APP
+    APP --> SERVICE
+    SERVICE --> CACHE
+    SERVICE -->|GraphQL over HTTPS| GQL
+    APP -->|Telemetry| AI
+    APP -.runs on.-> PaaS
+
+    %% Styling classes
+    classDef client fill:#e1f5fe,stroke:#90caf9;
+    classDef app fill:#e8f5e9,stroke:#a5d6a7;
+    classDef hosting fill:#fffde7,stroke:#fff59d;
+    classDef github fill:#f3e5f5,stroke:#ce93d8;
+    classDef infra fill:#fafafa,stroke:#e0e0e0;
+
+    class BROWSER client
+    class APP,SERVICE,CACHE,AI app
+    class PaaS hosting
+    class GQL github
+```
 
 ```
 GitHubEnhanceWeb/
@@ -392,7 +485,8 @@ az deployment group create \
     gitHubUserName="your-username" \
     gitHubContainerRegistryPassword="your-token" \
     gitHubGetDataPat="your-api-token" \
-    gitHubOrganizationName="your-organization"
+    gitHubOrganizationName="your-organization" \
+    mockMode="mock-mode 0 or 1"
 ```
 
 ### 2. Automated Deployment with GitHub Actions
